@@ -84,7 +84,6 @@ android {
             debuggable false
             jniDebuggable false
             signingConfig signingConfigs.release
-            applicationIdSuffix ".web"
             minifyEnabled true
             shrinkResources true
             multiDexEnabled true
@@ -148,5 +147,3 @@ android {
 telegramApp {
     apkName = "app.apk"
 }
-
-apply plugin: 'com.google.gms.google-services'
