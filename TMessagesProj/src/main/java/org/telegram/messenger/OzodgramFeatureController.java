@@ -28,6 +28,22 @@ public class OzodgramFeatureController {
         MessagesController.getGlobalMainSettings().edit().putBoolean("ozodgramMessageHistoryEnabled", enabled).apply();
     }
 
+    public static boolean isEditedMessageHistoryEnabled() {
+        return isMessageHistoryEnabled() && MessagesController.getGlobalMainSettings().getBoolean("ozodgramEditedHistoryEnabled", true);
+    }
+
+    public static void setEditedMessageHistoryEnabled(boolean enabled) {
+        MessagesController.getGlobalMainSettings().edit().putBoolean("ozodgramEditedHistoryEnabled", enabled).apply();
+    }
+
+    public static boolean isDeletedMessageHistoryEnabled() {
+        return isMessageHistoryEnabled() && MessagesController.getGlobalMainSettings().getBoolean("ozodgramDeletedHistoryEnabled", true);
+    }
+
+    public static void setDeletedMessageHistoryEnabled(boolean enabled) {
+        MessagesController.getGlobalMainSettings().edit().putBoolean("ozodgramDeletedHistoryEnabled", enabled).apply();
+    }
+
     public static int getInterfaceFont() {
         return MessagesController.getGlobalMainSettings().getInt("ozodgramInterfaceFont", 0);
     }
@@ -47,7 +63,7 @@ public class OzodgramFeatureController {
     }
 
     public static void logSnapshot(int account, TLRPC.Message message) {
-        if (!isMessageHistoryEnabled() || message == null) {
+        if (!isDeletedMessageHistoryEnabled() || message == null) {
             return;
         }
         long dialogId = MessageObject.getDialogId(message);
@@ -61,7 +77,7 @@ public class OzodgramFeatureController {
     }
 
     public static void logEdited(int account, TLRPC.Message message) {
-        if (!isMessageHistoryEnabled() || message == null) {
+        if (!isEditedMessageHistoryEnabled() || message == null) {
             return;
         }
         long dialogId = MessageObject.getDialogId(message);
@@ -71,7 +87,7 @@ public class OzodgramFeatureController {
     }
 
     public static void logDeleted(int account, long dialogId, ArrayList<Integer> messageIds) {
-        if (!isMessageHistoryEnabled() || messageIds == null || messageIds.isEmpty()) {
+        if (!isDeletedMessageHistoryEnabled() || messageIds == null || messageIds.isEmpty()) {
             return;
         }
         MessagesStorage storage = MessagesStorage.getInstance(account);

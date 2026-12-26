@@ -8,6 +8,10 @@
     <string name="OzodgramGhostModeEnabled">Arvoh rejimi yoqilgan</string>
     <string name="OzodgramGhostModeDisabled">Arvoh rejimi o‘chirilgan</string>
     <string name="OzodgramMessageHistory">Oʻchirilgan va tahrirlangan xabarlarni saqlash</string>
+    <string name="OzodgramMessagesSettings">Xabarlar</string>
+    <string name="OzodgramMessagesSettingsInfo">Ozodgram maxsus xabar tarixlari</string>
+    <string name="OzodgramEditedHistory">Tahrir tarixini saqlash</string>
+    <string name="OzodgramDeletedHistory">O‘chirilganlarni saqlash</string>
     <string name="OzodgramInterface">Ozodgram Interface</string>
     <string name="OzodgramFont">Interface font</string>
     <string name="OzodgramFontClassic">Classic</string>
