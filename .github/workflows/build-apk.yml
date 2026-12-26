@@ -1,0 +1,27 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Telegram APK
+        run: |
+          docker build -t telegram-android-build .
+          docker run --rm -v "$PWD:/home/source" telegram-android-build
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ozodgram-apk
+          path: TMessagesProj/build/outputs/apk/*.apk
