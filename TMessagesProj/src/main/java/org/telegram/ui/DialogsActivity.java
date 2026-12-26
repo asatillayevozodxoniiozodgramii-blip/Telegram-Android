@@ -126,6 +126,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.NotificationsController;
+import org.telegram.messenger.OzodgramFeatureController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
@@ -504,6 +505,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private ViewPage[] viewPages;
     private ActionBarMenuItem passcodeItem;
     private ActionBarMenuItem downloadsItem;
+    private ActionBarMenuItem ozodgramGhostModeItem;
     private DownloadProgressIcon downloadProgressIcon;
     private boolean downloadsItemVisible;
     public ActionBarMenuItem searchItem;
@@ -3364,6 +3366,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         fragmentSearchFieldWatcher.setDoNotCloseAfterFieldEmpty();
 
         if (initialDialogsType == DIALOGS_TYPE_DEFAULT) {
+            ozodgramGhostModeItem = menu.addItem(5, R.drawable.msg_stories_stealth2);
+            updateOzodgramGhostModeItem();
+            ozodgramGhostModeItem.setOnClickListener(v -> {
+                OzodgramFeatureController.setGhostModeEnabled(!OzodgramFeatureController.isGhostModeEnabled());
+                updateOzodgramGhostModeItem();
+            });
+
             optionsItem = menu.addItem(4, R.drawable.ic_ab_other);
             optionsItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
             optionsItem.setOnClickListener(v -> {
@@ -10384,6 +10393,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             contentView.addView(undoView[0]);
         }
         return undoView[0];
+    }
+
+    private void updateOzodgramGhostModeItem() {
+        if (ozodgramGhostModeItem == null) {
+            return;
+        }
+        boolean enabled = OzodgramFeatureController.isGhostModeEnabled();
+        ozodgramGhostModeItem.setAlpha(enabled ? 1f : 0.62f);
+        ozodgramGhostModeItem.setContentDescription(getString(
+            enabled ? R.string.OzodgramGhostModeEnabled : R.string.OzodgramGhostModeDisabled));
     }
 
     private void updateProxyButton(boolean animated, boolean force) {

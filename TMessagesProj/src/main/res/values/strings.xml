@@ -5,6 +5,8 @@
     <string name="OzodgramBeta">Ozodgram Beta</string>
     <string name="OzodgramFeatures">Ozodgram maxsus sozlamalari</string>
     <string name="OzodgramGhostMode">Arvoh rejimi</string>
+    <string name="OzodgramGhostModeEnabled">Arvoh rejimi yoqilgan</string>
+    <string name="OzodgramGhostModeDisabled">Arvoh rejimi o‘chirilgan</string>
     <string name="OzodgramMessageHistory">Oʻchirilgan va tahrirlangan xabarlarni saqlash</string>
     <string name="OzodgramInterface">Ozodgram Interface</string>
     <string name="OzodgramFont">Interface font</string>
