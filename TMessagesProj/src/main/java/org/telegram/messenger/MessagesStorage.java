@@ -124,7 +124,7 @@ public class MessagesStorage extends BaseController {
         }
     }
 
-    public final static int LAST_DB_VERSION = 186;
+    public final static int LAST_DB_VERSION = 187;
     private boolean databaseMigrationInProgress;
     public boolean showClearDatabaseAlert;
 

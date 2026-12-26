@@ -1748,6 +1748,12 @@ public class DatabaseMigrationHelper {
             database.executeFast("PRAGMA user_version = 186").stepThis().dispose();
             version = 186;
         }
+        if (version == 186) {
+            database.executeFast("CREATE TABLE IF NOT EXISTS ozodgram_message_history(account INTEGER, dialog_id INTEGER, message_id INTEGER, event_type INTEGER, event_time INTEGER, data BLOB, PRIMARY KEY(account, dialog_id, message_id, event_type, event_time))").stepThis().dispose();
+            database.executeFast("CREATE INDEX IF NOT EXISTS ozodgram_message_history_lookup ON ozodgram_message_history(account, dialog_id, message_id, event_type)").stepThis().dispose();
+            database.executeFast("PRAGMA user_version = 187").stepThis().dispose();
+            version = 187;
+        }
 
         return version;
     }

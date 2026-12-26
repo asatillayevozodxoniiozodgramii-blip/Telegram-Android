@@ -32,6 +32,7 @@ import org.telegram.messenger.DownloadController;
 import org.telegram.messenger.ImageLoader;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.OzodgramFeatureController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SaveToGallerySettingsHelper;
 import org.telegram.messenger.SharedConfig;
@@ -106,6 +107,10 @@ public class DataSettingsActivity extends BaseFragment {
     @Keep
     private int clearDraftsRow;
     private int clearDraftsSectionRow;
+    private int ozodgramSectionRow;
+    private int ozodgramGhostRow;
+    private int ozodgramHistoryRow;
+    private int ozodgramSection2Row;
     private int saveToGallerySectionRow;
     @Keep
     private int saveToGalleryPeerRow;
@@ -201,6 +206,10 @@ public class DataSettingsActivity extends BaseFragment {
         proxySection2Row = rowCount++;
         clearDraftsRow = rowCount++;
         clearDraftsSectionRow = rowCount++;
+        ozodgramSectionRow = rowCount++;
+        ozodgramGhostRow = rowCount++;
+        ozodgramHistoryRow = rowCount++;
+        ozodgramSection2Row = rowCount++;
 
         if (listAdapter != null && fullNotify) {
             listAdapter.notifyDataSetChanged();
@@ -556,6 +565,14 @@ public class DataSettingsActivity extends BaseFragment {
                 showDialog(builder.create());
             } else if (position == proxyRow) {
                 presentFragment(new ProxyListActivity());
+            } else if (position == ozodgramGhostRow) {
+                boolean enabled = !OzodgramFeatureController.isGhostModeEnabled();
+                OzodgramFeatureController.setGhostModeEnabled(enabled);
+                ((TextCheckCell) view).setChecked(enabled);
+            } else if (position == ozodgramHistoryRow) {
+                boolean enabled = !OzodgramFeatureController.isMessageHistoryEnabled();
+                OzodgramFeatureController.setMessageHistoryEnabled(enabled);
+                ((TextCheckCell) view).setChecked(enabled);
             } else if (position == enableStreamRow) {
                 SharedConfig.toggleStreamMedia();
                 TextCheckCell textCheckCell = (TextCheckCell) view;
@@ -747,6 +764,8 @@ public class DataSettingsActivity extends BaseFragment {
                         headerCell.setText(LocaleController.getString(R.string.Calls));
                     } else if (position == proxySectionRow) {
                         headerCell.setText(LocaleController.getString(R.string.Proxy));
+                    } else if (position == ozodgramSectionRow) {
+                        headerCell.setText(LocaleController.getString(R.string.OzodgramFeatures));
                     } else if (position == streamSectionRow) {
                         headerCell.setText(LocaleController.getString(R.string.Streaming));
                     } else if (position == autoplayHeaderRow) {
@@ -766,6 +785,10 @@ public class DataSettingsActivity extends BaseFragment {
                         checkCell.setTextAndCheck("(beta only) Show MKV as Video", SharedConfig.streamMkv, true);
                     } else if (position == enableAllStreamRow) {
                         checkCell.setTextAndCheck("(beta only) Stream All Videos", SharedConfig.streamAllVideo, false);
+                    } else if (position == ozodgramGhostRow) {
+                        checkCell.setTextAndCheck(LocaleController.getString(R.string.OzodgramGhostMode), OzodgramFeatureController.isGhostModeEnabled(), true);
+                    } else if (position == ozodgramHistoryRow) {
+                        checkCell.setTextAndCheck(LocaleController.getString(R.string.OzodgramMessageHistory), OzodgramFeatureController.isMessageHistoryEnabled(), false);
                     } else if (position == autoplayGifsRow) {
                         checkCell.setTextAndCheck(LocaleController.getString(R.string.AutoplayGIF), SharedConfig.isAutoplayGifs(), true);
                     } else if (position == autoplayVideoRow) {
@@ -886,6 +909,10 @@ public class DataSettingsActivity extends BaseFragment {
                     checkCell.setChecked(SharedConfig.isAutoplayGifs());
                 } else if (position == autoplayVideoRow) {
                     checkCell.setChecked(SharedConfig.isAutoplayVideo());
+                } else if (position == ozodgramGhostRow) {
+                    checkCell.setChecked(OzodgramFeatureController.isGhostModeEnabled());
+                } else if (position == ozodgramHistoryRow) {
+                    checkCell.setChecked(OzodgramFeatureController.isMessageHistoryEnabled());
                 }
             }
         }
@@ -893,6 +920,7 @@ public class DataSettingsActivity extends BaseFragment {
         public boolean isRowEnabled(int position) {
             return position == mobileRow || position == roamingRow || position == wifiRow || position == storageUsageRow || position == useLessDataForCallsRow || position == dataUsageRow || position == proxyRow || position == clearDraftsRow ||
                     position == enableCacheStreamRow || position == enableStreamRow || position == enableAllStreamRow || position == enableMkvRow || position == autoplayVideoRow || position == autoplayGifsRow ||
+                    position == ozodgramGhostRow || position == ozodgramHistoryRow ||
                     position == storageNumRow || position == saveToGalleryGroupsRow || position == saveToGalleryPeerRow || position == saveToGalleryChannelsRow || position == resetDownloadRow;
         }
 
@@ -934,11 +962,11 @@ public class DataSettingsActivity extends BaseFragment {
 
         @Override
         public int getItemViewType(int position) {
-            if (position == mediaDownloadSection2Row || position == usageSection2Row || position == callsSection2Row || position == proxySection2Row || position == autoplaySectionRow || position == clearDraftsSectionRow || position == saveToGalleryDividerRow) {
+            if (position == mediaDownloadSection2Row || position == usageSection2Row || position == callsSection2Row || position == proxySection2Row || position == ozodgramSection2Row || position == autoplaySectionRow || position == clearDraftsSectionRow || position == saveToGalleryDividerRow) {
                 return 0;
-            } else if (position == mediaDownloadSectionRow || position == streamSectionRow || position == callsSectionRow || position == usageSectionRow || position == proxySectionRow || position == autoplayHeaderRow || position == saveToGallerySectionRow) {
+            } else if (position == mediaDownloadSectionRow || position == streamSectionRow || position == callsSectionRow || position == usageSectionRow || position == proxySectionRow || position == ozodgramSectionRow || position == autoplayHeaderRow || position == saveToGallerySectionRow) {
                 return 2;
-            } else if (position == enableCacheStreamRow || position == enableStreamRow || position == enableAllStreamRow || position == enableMkvRow || position == autoplayGifsRow || position == autoplayVideoRow) {
+            } else if (position == enableCacheStreamRow || position == enableStreamRow || position == enableAllStreamRow || position == enableMkvRow || position == autoplayGifsRow || position == autoplayVideoRow || position == ozodgramGhostRow || position == ozodgramHistoryRow) {
                 return 3;
             } else if (position == enableAllStreamInfoRow) {
                 return 4;
