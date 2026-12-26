@@ -110,6 +110,7 @@ public class DataSettingsActivity extends BaseFragment {
     private int ozodgramSectionRow;
     private int ozodgramGhostRow;
     private int ozodgramHistoryRow;
+    private int ozodgramFontRow;
     private int ozodgramSection2Row;
     private int saveToGallerySectionRow;
     @Keep
@@ -209,6 +210,7 @@ public class DataSettingsActivity extends BaseFragment {
         ozodgramSectionRow = rowCount++;
         ozodgramGhostRow = rowCount++;
         ozodgramHistoryRow = rowCount++;
+        ozodgramFontRow = rowCount++;
         ozodgramSection2Row = rowCount++;
 
         if (listAdapter != null && fullNotify) {
@@ -573,6 +575,22 @@ public class DataSettingsActivity extends BaseFragment {
                 boolean enabled = !OzodgramFeatureController.isMessageHistoryEnabled();
                 OzodgramFeatureController.setMessageHistoryEnabled(enabled);
                 ((TextCheckCell) view).setChecked(enabled);
+            } else if (position == ozodgramFontRow) {
+                String[] names = {
+                    LocaleController.getString(R.string.OzodgramFontClassic),
+                    LocaleController.getString(R.string.OzodgramFontMono),
+                    LocaleController.getString(R.string.OzodgramFontCondensed),
+                    LocaleController.getString(R.string.OzodgramFontBold)
+                };
+                Dialog dialog = AlertsCreator.createSingleChoiceDialog(getParentActivity(), names,
+                    LocaleController.getString(R.string.OzodgramFont), OzodgramFeatureController.getInterfaceFont(), (dialogInterface, which) -> {
+                        OzodgramFeatureController.setInterfaceFont(which);
+                        if (listAdapter != null) {
+                            listAdapter.notifyItemChanged(position);
+                        }
+                    });
+                setVisibleDialog(dialog);
+                dialog.show();
             } else if (position == enableStreamRow) {
                 SharedConfig.toggleStreamMedia();
                 TextCheckCell textCheckCell = (TextCheckCell) view;
@@ -751,6 +769,10 @@ public class DataSettingsActivity extends BaseFragment {
                     } else if (position == clearDraftsRow) {
                         textCell.setIcon(0);
                         textCell.setText(LocaleController.getString(R.string.PrivacyDeleteCloudDrafts), false);
+                    } else if (position == ozodgramFontRow) {
+                        textCell.setIcon(0);
+                        textCell.setTextAndValue(LocaleController.getString(R.string.OzodgramFont),
+                            OzodgramFeatureController.getInterfaceFontName(), true, false);
                     }
                     break;
                 }
@@ -920,7 +942,7 @@ public class DataSettingsActivity extends BaseFragment {
         public boolean isRowEnabled(int position) {
             return position == mobileRow || position == roamingRow || position == wifiRow || position == storageUsageRow || position == useLessDataForCallsRow || position == dataUsageRow || position == proxyRow || position == clearDraftsRow ||
                     position == enableCacheStreamRow || position == enableStreamRow || position == enableAllStreamRow || position == enableMkvRow || position == autoplayVideoRow || position == autoplayGifsRow ||
-                    position == ozodgramGhostRow || position == ozodgramHistoryRow ||
+                    position == ozodgramGhostRow || position == ozodgramHistoryRow || position == ozodgramFontRow ||
                     position == storageNumRow || position == saveToGalleryGroupsRow || position == saveToGalleryPeerRow || position == saveToGalleryChannelsRow || position == resetDownloadRow;
         }
 

@@ -262,7 +262,14 @@ public class AndroidUtilities {
 
     public static Typeface bold() {
         if (mediumTypeface == null) {
-            if (SharedConfig.useSystemBoldFont && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            int ozodgramFont = OzodgramFeatureController.getInterfaceFont();
+            if (ozodgramFont == 1) {
+                mediumTypeface = getTypeface(TYPEFACE_ROBOTO_MONO);
+            } else if (ozodgramFont == 2) {
+                mediumTypeface = getTypeface("fonts/rcondensedbold.ttf");
+            } else if (ozodgramFont == 3) {
+                mediumTypeface = getTypeface(TYPEFACE_ROBOTO_EXTRA_BOLD);
+            } else if (SharedConfig.useSystemBoldFont && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 mediumTypeface = Typeface.create(null, 500, false);
             } else {
                 mediumTypeface = getTypeface(TYPEFACE_ROBOTO_MEDIUM);

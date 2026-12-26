@@ -28,6 +28,24 @@ public class OzodgramFeatureController {
         MessagesController.getGlobalMainSettings().edit().putBoolean("ozodgramMessageHistoryEnabled", enabled).apply();
     }
 
+    public static int getInterfaceFont() {
+        return MessagesController.getGlobalMainSettings().getInt("ozodgramInterfaceFont", 0);
+    }
+
+    public static void setInterfaceFont(int font) {
+        MessagesController.getGlobalMainSettings().edit().putInt("ozodgramInterfaceFont", Math.max(0, Math.min(font, 3))).apply();
+        AndroidUtilities.mediumTypeface = null;
+    }
+
+    public static String getInterfaceFontName() {
+        switch (getInterfaceFont()) {
+            case 1: return "Mono";
+            case 2: return "Condensed";
+            case 3: return "Bold";
+            default: return "Classic";
+        }
+    }
+
     public static void logSnapshot(int account, TLRPC.Message message) {
         if (!isMessageHistoryEnabled() || message == null) {
             return;

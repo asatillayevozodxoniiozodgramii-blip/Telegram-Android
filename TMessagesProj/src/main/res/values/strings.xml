@@ -3,9 +3,15 @@
     <string name="AppName">Ozodgram</string>
     <string name="Ozodgram">Ozodgram</string>
     <string name="OzodgramBeta">Ozodgram Beta</string>
-    <string name="OzodgramFeatures">Ozodgram Features</string>
-    <string name="OzodgramGhostMode">Ghost Mode</string>
-    <string name="OzodgramMessageHistory">Save deleted and edited messages</string>
+    <string name="OzodgramFeatures">Ozodgram maxsus sozlamalari</string>
+    <string name="OzodgramGhostMode">Arvoh rejimi</string>
+    <string name="OzodgramMessageHistory">Oʻchirilgan va tahrirlangan xabarlarni saqlash</string>
+    <string name="OzodgramInterface">Ozodgram Interface</string>
+    <string name="OzodgramFont">Interface font</string>
+    <string name="OzodgramFontClassic">Classic</string>
+    <string name="OzodgramFontMono">Mono</string>
+    <string name="OzodgramFontCondensed">Condensed</string>
+    <string name="OzodgramFontBold">Bold</string>
     <string name="LanguageName">English</string>
     <string name="English">English</string>
     <string name="LanguageNameInEnglish">English</string>
@@ -177,7 +183,7 @@
     <string name="NoResultFoundFor">No results found for \"%s\".</string>
     <string name="NoResultFoundForTag">No results found for %s</string>
     <string name="NoResultFoundFor2">There were no results for \"%s\".\nTry a new search.</string>
-    <string name="NoChats">Welcome to Telegram</string>
+    <string name="NoChats">Welcome to Ozodgram</string>
     <string name="RecentlyViewed">Recently viewed</string>
     <string name="RecentlyViewedHide">HIDE</string>
     <string name="NoChatsHelp">Start messaging by tapping the pencil button in the bottom right corner.</string>
@@ -5754,7 +5760,7 @@
     <string name="GiftTelegramPremiumTitle">Gift Telegram Premium</string>
     <string name="GiftTelegramPremiumOrStarsTitle">Gift Premium or Stars</string>
     <string name="GiftTelegramPremiumDescription">Let **%1$s** enjoy exclusive features of Telegram with **Telegram Premium**.</string>
-    <string name="TelegramPremium">Telegram Premium</string>
+    <string name="TelegramPremium">Ozodgram Premium</string>
     <string name="TelegramPremiumSubtitle">Go **beyond the limits**, get exclusive features and support us by subscribing to **Telegram Premium**.</string>
     <string name="TelegramPremiumSubscribedTitle">You are all set!</string>
     <string name="TelegramPremiumSubscribedSubtitle">Thank you for subscribing to **Telegram Premium**.\nHere’s what is now unlocked.</string>
@@ -10862,10 +10868,10 @@
     <string name="GiftAuctionWearInfo3Header">Proof of Ownership</string>
     <string name="GiftAuctionWearInfo3Text">Tapping the icon of this item next to your name will show its info and owner.</string>
 
-    <string name="MainTabsContacts">Contacts</string>
-    <string name="MainTabsCalls">Calls</string>
-    <string name="MainTabsChats">Chats</string>
-    <string name="MainTabsProfile">Profile</string>
+    <string name="MainTabsContacts">Odamlar</string>
+    <string name="MainTabsCalls">Qoʻngʻiroqlar</string>
+    <string name="MainTabsChats">Ozod chatlar</string>
+    <string name="MainTabsProfile">Men</string>
     <string name="MainTabsSettings">Settings</string>
     <string name="SwitchThemeToDay">Day Mode</string>
     <string name="SwitchThemeToNight">Night Mode</string>
